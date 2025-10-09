@@ -112,3 +112,7 @@ body {
 .actions button:hover {
 	background: #d64b3e;
 }
+.actions button:disabled {
+	background: #c9c9c9;
+	cursor: not-allowed;
+}
