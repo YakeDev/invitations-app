@@ -116,3 +116,16 @@ body {
 	background: #c9c9c9;
 	cursor: not-allowed;
 }
+
+.status-message {
+	max-width: 800px;
+	margin: 1.5rem auto 0;
+	text-align: center;
+	font-size: 1rem;
+}
+.status-message[data-variant='info'] {
+	color: #53331a;
+}
+.status-message[data-variant='error'] {
+	color: #b00020;
+}
