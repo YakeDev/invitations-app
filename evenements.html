@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Mes événements · Lisapo</title>
+		<link rel="stylesheet" href="/src/app.css" />
+	</head>
+	<body class="app">
+		<header class="barre">
+			<p class="marque">Lisapo</p>
+			<button type="button" class="lien" id="deconnexion">Se déconnecter</button>
+		</header>
+
+		<main class="page">
+			<div class="entete">
+				<h1>Mes événements</h1>
+				<button type="button" class="principal" id="ouvrir-creation">
+					Nouvel événement
+				</button>
+			</div>
+
+			<form id="form-creation" class="carte" novalidate hidden>
+				<h2>Nouvel événement</h2>
+				<label>
+					Type
+					<select name="type" required>
+						<option value="mariage">Mariage</option>
+						<option value="dot">Dot</option>
+						<option value="anniversaire">Anniversaire</option>
+						<option value="bapteme">Baptême</option>
+						<option value="conference">Conférence</option>
+						<option value="autre">Autre</option>
+					</select>
+				</label>
+				<label>
+					Titre
+					<input name="titre" required maxlength="200" placeholder="Mariage de Colassins & Mélanie" />
+				</label>
+				<label>
+					Date et heure
+					<input name="date_debut" type="datetime-local" />
+				</label>
+				<label>
+					Lieu
+					<input name="lieu" maxlength="300" placeholder="Salle Ascension Saint Paul, Lubumbashi" />
+				</label>
+				<div class="actions-form">
+					<button type="button" class="lien" id="annuler-creation">Annuler</button>
+					<button type="submit" class="principal">Créer</button>
+				</div>
+			</form>
+
+			<p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
+			<p id="chargement" class="aide">Chargement…</p>
+			<p id="vide" class="vide" hidden>
+				Vous n’avez pas encore d’événement. Créez le premier : il restera en
+				brouillon tant que vous ne le publiez pas.
+			</p>
+			<ul id="liste" class="liste-evenements"></ul>
+		</main>
+
+		<script type="module" src="/src/evenements.js"></script>
+	</body>
+</html>

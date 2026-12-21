@@ -1,34 +1,55 @@
-import { readFile } from 'fs/promises'
-import { fileURLToPath } from 'url'
-import { dirname, resolve } from 'path'
+import { getSupabaseAdmin } from './supabase-admin.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-const DATA_FILE_PATH = resolve(__dirname, '../data/invites.json')
-
-let invitesCache = null
-
-async function loadInvites() {
-	if (!invitesCache) {
-		const raw = await readFile(DATA_FILE_PATH, 'utf8')
-		const parsed = JSON.parse(raw)
-		if (!Array.isArray(parsed)) {
-			throw new Error('Le fichier des invitations doit contenir un tableau')
-		}
-		invitesCache = parsed
-	}
-	return invitesCache
-}
+// Les jetons générés par la base font 22 caractères (base64url).
+// On accepte un format un peu plus large pour les jetons importés.
+const TOKEN_PATTERN = /^[A-Za-z0-9_-]{16,64}$/
 
 export async function findInviteByToken(token) {
-	if (!token) return null
+	if (typeof token !== 'string') return null
 	const normalizedToken = token.trim()
-	if (!normalizedToken) return null
-	const invites = await loadInvites()
-	return invites.find((invite) => invite.token === normalizedToken) ?? null
-}
+	if (!TOKEN_PATTERN.test(normalizedToken)) return null
 
-export async function reloadInvites() {
-	invitesCache = null
-	return loadInvites()
+	const supabase = getSupabaseAdmin()
+	const { data, error } = await supabase
+		.from('invites')
+		.select(
+			'id, nom, places_autorisees, mot_personnel, ouvert_le, ' +
+				'groupe:groupes(nom, mot_personnel), ' +
+				'evenement:evenements!inner(id, type, titre, slug, date_debut, lieu, theme, statut, langue, details)'
+		)
+		.eq('jeton', normalizedToken)
+		.neq('evenement.statut', 'brouillon')
+		.maybeSingle()
+
+	if (error) throw error
+	if (!data) return null
+
+	// Première ouverture : on la note pour le tableau de bord (sans bloquer la réponse).
+	if (!data.ouvert_le) {
+		supabase
+			.from('invites')
+			.update({ ouvert_le: new Date().toISOString() })
+			.eq('id', data.id)
+			.is('ouvert_le', null)
+			.then(({ error: updateError }) => {
+				if (updateError) console.error('ouvert_le non enregistré :', updateError)
+			})
+	}
+
+	return {
+		name: data.nom,
+		placesAutorisees: data.places_autorisees,
+		motPersonnel: data.mot_personnel || data.groupe?.mot_personnel || null,
+		groupe: data.groupe?.nom ?? null,
+		evenement: {
+			type: data.evenement.type,
+			titre: data.evenement.titre,
+			slug: data.evenement.slug,
+			dateDebut: data.evenement.date_debut,
+			lieu: data.evenement.lieu,
+			theme: data.evenement.theme,
+			langue: data.evenement.langue,
+			details: data.evenement.details,
+		},
+	}
 }

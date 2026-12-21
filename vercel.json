@@ -1,6 +1,8 @@
 {
 	"rewrites": [
 		{ "source": "/invitation", "destination": "/invitation.html" },
-		{ "source": "/(.*)", "destination": "/index.html" }
+		{ "source": "/connexion", "destination": "/connexion.html" },
+		{ "source": "/evenements", "destination": "/evenements.html" },
+		{ "source": "/((?!api/).*)", "destination": "/index.html" }
 	]
 }

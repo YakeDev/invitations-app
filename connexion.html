@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Connexion · Lisapo</title>
+		<link rel="stylesheet" href="/src/app.css" />
+	</head>
+	<body class="app">
+		<main class="carte-auth">
+			<p class="marque">Lisapo</p>
+			<h1>Racontez votre événement</h1>
+			<p class="aide">
+				Connectez-vous pour créer et gérer vos invitations. Pas de mot de passe :
+				on vous envoie un code.
+			</p>
+
+			<div class="onglets" id="onglets" role="tablist" hidden>
+				<button type="button" role="tab" data-mode="telephone" aria-selected="true">
+					Téléphone
+				</button>
+				<button type="button" role="tab" data-mode="email" aria-selected="false">
+					E-mail
+				</button>
+			</div>
+
+			<form id="form-identifiant" novalidate>
+				<label id="champ-telephone" hidden>
+					Numéro de téléphone
+					<input
+						name="telephone"
+						type="tel"
+						inputmode="tel"
+						autocomplete="tel"
+						placeholder="099 123 4567"
+					/>
+				</label>
+				<label id="champ-email">
+					Adresse e-mail
+					<input
+						name="email"
+						type="email"
+						inputmode="email"
+						autocomplete="email"
+						placeholder="vous@exemple.com"
+					/>
+				</label>
+				<button type="submit" class="principal">Recevoir mon code</button>
+			</form>
+
+			<form id="form-code" novalidate hidden>
+				<p class="aide" id="code-envoye"></p>
+				<label>
+					Code reçu
+					<input
+						name="code"
+						inputmode="numeric"
+						autocomplete="one-time-code"
+						pattern="[0-9]*"
+						maxlength="10"
+						placeholder="123456"
+					/>
+				</label>
+				<button type="submit" class="principal">Me connecter</button>
+				<button type="button" class="lien" id="changer">Changer de numéro ou d’e-mail</button>
+			</form>
+
+			<p id="message" class="message" role="status" aria-live="polite" hidden></p>
+		</main>
+
+		<script type="module" src="/src/connexion.js"></script>
+	</body>
+</html>
