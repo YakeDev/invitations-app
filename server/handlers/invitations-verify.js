@@ -4,9 +4,6 @@ function sendJson(res, statusCode, payload = {}) {
 	res.statusCode = statusCode
 	res.setHeader('Content-Type', 'application/json; charset=utf-8')
 	res.setHeader('Cache-Control', 'no-store')
-	res.setHeader('Access-Control-Allow-Origin', '*')
-	res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
-	res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
 	res.end(JSON.stringify(payload))
 }
 
@@ -36,13 +33,8 @@ function parseJsonBody(req) {
 }
 
 export async function handleInvitationVerify(req, res) {
-	if (req.method === 'OPTIONS') {
-		sendJson(res, 204)
-		return
-	}
-
 	if (req.method !== 'POST') {
-		res.setHeader('Allow', 'POST, OPTIONS')
+		res.setHeader('Allow', 'POST')
 		sendJson(res, 405, { error: 'Méthode non autorisée' })
 		return
 	}
@@ -68,7 +60,7 @@ export async function handleInvitationVerify(req, res) {
 			return
 		}
 
-		sendJson(res, 200, { name: invite.name })
+		sendJson(res, 200, invite)
 	} catch (error) {
 		console.error('Erreur API invitations:', error)
 		sendJson(res, 500, { error: 'Erreur serveur' })

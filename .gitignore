@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Listes d'invités : jamais dans le dépôt public
+data/
+*.csv
